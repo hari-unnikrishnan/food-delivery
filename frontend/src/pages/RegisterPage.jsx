@@ -67,7 +67,7 @@ export default function RegisterPage() {
       }
     } catch (err) {
       if (!err.response) {
-        addToast('Could not reach the backend. Make sure Django is running at http://127.0.0.1:8000.', 'error');
+        addToast('Could not reach the API. Check that the backend is deployed and accessible from this site.', 'error');
       } else {
         const data = err.response.data || {};
         const apiErrors = {};
