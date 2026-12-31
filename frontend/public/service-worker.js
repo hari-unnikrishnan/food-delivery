@@ -1,9 +1,10 @@
-const CACHE_NAME = 'zestcraft-app-v1';
+const CACHE_NAME = 'zestcraft-app-v2';
+const APP_BASE_PATH = new URL('.', self.location.href).pathname;
 const APP_SHELL = [
-  '/',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  APP_BASE_PATH,
+  `${APP_BASE_PATH}manifest.webmanifest`,
+  `${APP_BASE_PATH}icons/icon-192.png`,
+  `${APP_BASE_PATH}icons/icon-512.png`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,15 +38,15 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           const copy = response.clone();
           return caches.open(CACHE_NAME)
-            .then((cache) => cache.put('/', copy))
+            .then((cache) => cache.put(APP_BASE_PATH, copy))
             .then(() => response);
         })
-        .catch(async () => (await caches.match(request)) || caches.match('/')),
+        .catch(async () => (await caches.match(request)) || caches.match(APP_BASE_PATH)),
     );
     return;
   }
 
-  if (url.pathname.startsWith('/assets/') || request.destination === 'image' || request.destination === 'font') {
+  if (url.pathname.startsWith(`${APP_BASE_PATH}assets/`) || request.destination === 'image' || request.destination === 'font') {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) {

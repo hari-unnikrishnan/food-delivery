@@ -21,6 +21,13 @@ npm run dev
 ```
 Frontend runs at `http://localhost:5173`.
 
+## Public frontend
+
+The GitHub Pages frontend URL is [https://hari-unnikrishnan.github.io/food-delivery/](https://hari-unnikrishnan.github.io/food-delivery/).
+GitHub Pages hosts only the React frontend; live login, menus, orders, and tracking
+require the Django API to be deployed separately. When the API is available, set the
+repository Actions variable `VITE_API_BASE_URL` to its public base URL ending in `/api`.
+
 The cart lets you enter up to **1,000,000,000 units per product**. Checkout still
 checks available stock and the maximum order amount supported by the payment system.
 
