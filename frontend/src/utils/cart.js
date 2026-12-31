@@ -1,0 +1,1 @@
+export const MAX_CART_ITEM_QUANTITY = 1_000_000_000;

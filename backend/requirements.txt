@@ -1,0 +1,13 @@
+Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework_simplejwt==5.5.1
+django-cors-headers==4.9.0
+PyMySQL==1.2.4
+python-dotenv==1.2.5
+PyJWT==2.15.1
+google-auth>=2.0.0
+requests>=2.31.0
+dj-database-url>=2.2,<4
+gunicorn>=23,<24
+psycopg[binary]>=3.2,<4
+whitenoise>=6.8,<7
