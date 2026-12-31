@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import { MobileInstallPrompt, SplashLogo3D } from './components/SplashLogo3D';
 import HomePage from './pages/HomePage';
 import RestaurantsPage from './pages/RestaurantsPage';
 import RestaurantDetailPage from './pages/RestaurantDetailPage';
@@ -42,6 +43,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#141414]">
+      <SplashLogo3D />
+      <MobileInstallPrompt />
       {!isDashboard && <Navbar />}
       <main className="flex-1">
         <AnimatePresence mode="wait">

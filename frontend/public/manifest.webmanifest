@@ -1,26 +1,20 @@
 {
   "id": "./",
-  "name": "ZestCraft Food Delivery",
+  "name": "ZestCraft — Artisanal Food Delivery",
   "short_name": "ZestCraft",
-  "description": "Order from local restaurants and track your ZestCraft delivery.",
+  "description": "Artisanal food delivery, live route tracking, and restaurant ERP platform.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#ff5a1f",
+  "orientation": "portrait",
+  "background_color": "#141414",
+  "theme_color": "#FF5A1F",
   "icons": [
     {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "z-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }

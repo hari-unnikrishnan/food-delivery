@@ -70,10 +70,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <motion.div
-            whileHover={{ rotate: 12, scale: 1.05 }}
-            className="w-9 h-9 rounded-xl bg-[#FF5A1F] flex items-center justify-center text-white shadow-sm shadow-[#FF5A1F]/30"
+            whileHover={{ rotateY: 18, rotateX: -10, scale: 1.08 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            className="w-9 h-9 rounded-xl overflow-hidden shadow-sm shadow-[#FF5A1F]/30"
           >
-            <Sparkles className="w-5 h-5" />
+            <img src={`${import.meta.env.BASE_URL}z-logo.svg`} alt="ZestCraft Z Logo" className="w-full h-full" />
           </motion.div>
           <span className="text-xl font-extrabold tracking-tight text-[#141414]">
             Zest<span className="text-[#FF5A1F]">Craft</span>
