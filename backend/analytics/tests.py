@@ -1,5 +1,6 @@
 from django.core.management import call_command
 from django.contrib.auth import get_user_model
+from django.test import override_settings
 from decimal import Decimal
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -10,7 +11,8 @@ from restaurants.models import Restaurant
 class DatabaseManagementTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
-        call_command('seed_data')
+        with override_settings(DEBUG=True):
+            call_command('seed_data')
 
     def test_health_endpoint_and_admin_security(self):
         # 1. Public health check

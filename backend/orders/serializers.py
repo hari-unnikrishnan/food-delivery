@@ -65,7 +65,11 @@ class OrderSerializer(serializers.ModelSerializer):
     restaurant_name = serializers.CharField(source='restaurant.name', read_only=True)
     restaurant_image = serializers.CharField(source='restaurant.image_url', read_only=True)
     restaurant_address = serializers.CharField(source='restaurant.address', read_only=True)
+    restaurant_lat = serializers.DecimalField(source='restaurant.latitude', max_digits=9, decimal_places=6, read_only=True)
+    restaurant_lng = serializers.DecimalField(source='restaurant.longitude', max_digits=9, decimal_places=6, read_only=True)
     customer_name = serializers.SerializerMethodField()
+    customer_phone = serializers.CharField(source='customer.phone', read_only=True)
+    customer_email = serializers.CharField(source='customer.email', read_only=True)
     payment_status = serializers.CharField(source='payment.status', read_only=True)
     payment_method = serializers.CharField(source='payment.method', read_only=True)
     payment_upi_id = serializers.SerializerMethodField()
@@ -81,8 +85,10 @@ class OrderSerializer(serializers.ModelSerializer):
         source='delivery_assignment.current_lng', max_digits=9, decimal_places=6, read_only=True
     )
     driver_name = serializers.SerializerMethodField()
+    driver_phone = serializers.CharField(source='delivery_assignment.partner.user.phone', read_only=True)
     driver_gender = serializers.CharField(source='delivery_assignment.partner.gender', read_only=True)
     driver_vehicle = serializers.CharField(source='delivery_assignment.partner.vehicle_type', read_only=True)
+    driver_vehicle_number = serializers.CharField(source='delivery_assignment.partner.vehicle_number', read_only=True)
     driver_rating = serializers.DecimalField(
         source='delivery_assignment.partner.rating', max_digits=3, decimal_places=2, read_only=True
     )
@@ -90,8 +96,9 @@ class OrderSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = [
-            'id', 'order_number', 'customer', 'customer_name', 'restaurant',
-            'restaurant_name', 'restaurant_image', 'restaurant_address',
+            'id', 'order_number', 'customer', 'customer_name', 'customer_phone', 'customer_email',
+            'restaurant', 'restaurant_name', 'restaurant_image', 'restaurant_address',
+            'restaurant_lat', 'restaurant_lng',
             'address', 'delivery_address_snapshot', 'status',
             'subtotal', 'tax_amount', 'delivery_fee', 'discount_amount', 'total_amount',
             'coupon', 'special_instructions', 'estimated_delivery_mins',
@@ -99,8 +106,8 @@ class OrderSerializer(serializers.ModelSerializer):
             'payment_upi_id',
             'payment_upi_payee_name',
             'delivery_status', 'tracking_mode', 'route_progress',
-            'driver_lat', 'driver_lng', 'driver_name', 'driver_gender',
-            'driver_vehicle', 'driver_rating',
+            'driver_lat', 'driver_lng', 'driver_name', 'driver_phone', 'driver_gender',
+            'driver_vehicle', 'driver_vehicle_number', 'driver_rating',
             'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'order_number', 'customer', 'created_at', 'updated_at']

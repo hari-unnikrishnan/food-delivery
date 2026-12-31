@@ -7,6 +7,8 @@ import {
   CreditCard,
   Database,
   DollarSign,
+  Download,
+  FileText,
   Mail,
   MapPin,
   Package,
@@ -25,6 +27,7 @@ import DatabaseManager from '../components/DatabaseManager';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency } from '../utils/currency';
+import { downloadAllOrdersPdf, downloadOrderInvoicePdf } from '../utils/invoicePdf';
 
 const TABS = [
   { id: 'overview', label: 'ERP Analytics', icon: BarChart3 },
@@ -523,29 +526,70 @@ export default function AdminDashboard() {
       {tab === 'database' && <DatabaseManager />}
 
       {tab === 'orders' && (
-        <div className="bg-white rounded-3xl border border-neutral-100 overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-neutral-50 text-xs uppercase text-neutral-500">
-              <tr>
-                <th className="p-4">Order</th>
-                <th className="p-4">Customer</th>
-                <th className="p-4">Restaurant</th>
-                <th className="p-4">Total</th>
-                <th className="p-4">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
-              {orders.map((o) => (
-                <tr key={o.id}>
-                  <td className="p-4 font-mono font-bold">{o.order_number}</td>
-                  <td className="p-4">{o.customer_name}</td>
-                  <td className="p-4">{o.restaurant_name}</td>
-                  <td className="p-4 font-bold">{formatCurrency(o.total_amount)}</td>
-                  <td className="p-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF4EE] text-[#FF5A1F] uppercase">{o.status}</span></td>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-3xl border border-neutral-100">
+            <div>
+              <h2 className="font-extrabold text-base text-[#141414]">All Orders &amp; Full Invoices ({orders.length})</h2>
+              <p className="text-xs text-neutral-500">Automatically convert &amp; download PDF invoices with customer, phone, address, rider &amp; route details.</p>
+            </div>
+            <button
+              onClick={() => {
+                downloadAllOrdersPdf(orders);
+                addToast('All invoices exported as PDF!');
+              }}
+              disabled={orders.length === 0}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#E04810] disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer"
+            >
+              <Download className="w-4 h-4" /> Download All Invoices (PDF)
+            </button>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-neutral-100 overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-neutral-50 text-xs uppercase text-neutral-500">
+                <tr>
+                  <th className="p-4">Order</th>
+                  <th className="p-4">Customer &amp; Phone</th>
+                  <th className="p-4">Address</th>
+                  <th className="p-4">Rider &amp; Route</th>
+                  <th className="p-4">Total</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4 text-right">Invoice PDF</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {orders.map((o) => (
+                  <tr key={o.id} className="hover:bg-neutral-50/70">
+                    <td className="p-4 font-mono font-bold text-xs">{o.order_number}</td>
+                    <td className="p-4">
+                      <p className="font-bold text-xs">{o.customer_name}</p>
+                      <p className="text-[11px] text-neutral-500">{o.customer_phone || '—'}</p>
+                    </td>
+                    <td className="p-4 text-xs text-neutral-600 max-w-48 truncate">
+                      {o.delivery_address_snapshot?.street_address}, {o.delivery_address_snapshot?.city}
+                    </td>
+                    <td className="p-4 text-xs">
+                      <p className="font-semibold">{o.driver_name || 'Unassigned'} {o.driver_phone ? `(${o.driver_phone})` : ''}</p>
+                      <p className="text-[11px] text-neutral-500">{o.route_progress ?? 0}% • {o.driver_vehicle || '—'}</p>
+                    </td>
+                    <td className="p-4 font-bold">{formatCurrency(o.total_amount)}</td>
+                    <td className="p-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF4EE] text-[#FF5A1F] uppercase">{o.status}</span></td>
+                    <td className="p-4 text-right">
+                      <button
+                        onClick={() => {
+                          downloadOrderInvoicePdf(o);
+                          addToast(`Downloaded ${o.order_number} PDF!`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] hover:bg-[#FF5A1F] text-white text-xs font-bold transition cursor-pointer"
+                      >
+                        <FileText className="w-3.5 h-3.5" /> PDF
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

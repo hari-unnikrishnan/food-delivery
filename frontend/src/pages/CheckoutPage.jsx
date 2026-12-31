@@ -225,7 +225,9 @@ export default function CheckoutPage() {
       addToast(`Order ${data.order_number} placed!`);
       navigate(`/track/${data.id}`);
     } catch (err) {
-      addToast(err.response?.data?.detail || 'Checkout failed.', 'error');
+      const data = err.response?.data || {};
+      const msg = data.detail || Object.values(data).flat()[0] || 'Checkout failed.';
+      addToast(String(msg), 'error');
     } finally {
       if (!checkoutOpened) setSubmitting(false);
     }

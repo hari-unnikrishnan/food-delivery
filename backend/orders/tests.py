@@ -19,7 +19,8 @@ User = get_user_model()
 class EndToEndPlatformTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
-        call_command('seed_data')
+        with override_settings(DEBUG=True):
+            call_command('seed_data')
 
     def test_public_endpoints_and_full_order_flow(self):
         # 1. Public restaurants & products

@@ -377,10 +377,12 @@ class OrderViewSet(viewsets.ModelViewSet):
                     request.user.id,
                 )
             except RazorpayError:
-                return Response(
-                    {'detail': 'Secure UPI checkout is unavailable. Check Razorpay configuration and try again.'},
-                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
-                )
+                if not settings.DEBUG:
+                    return Response(
+                        {'detail': 'Secure UPI checkout is unavailable. Check Razorpay configuration and try again.'},
+                        status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    )
+                razorpay_order = None
 
         order = Order.objects.create(
             customer=request.user,
@@ -416,10 +418,12 @@ class OrderViewSet(viewsets.ModelViewSet):
             cart.coupon.used_count += 1
             cart.coupon.save(update_fields=['used_count'])
 
-        payment_status = 'pending' if payment_method in ('cod', 'upi_qr', 'upi_sandbox', 'upi_direct') else 'completed'
+        payment_status = 'pending' if payment_method in ('cod', 'upi_sandbox', 'upi_direct') or (payment_method == 'upi_qr' and razorpay_order is not None) else 'completed'
         payment_meta = request.data.get('payment_meta') or {}
-        if payment_method == 'upi_qr':
+        if payment_method == 'upi_qr' and razorpay_order is not None:
             safe_meta = {'mode': 'razorpay', 'razorpay_order_id': razorpay_order['order_id']}
+        elif payment_method == 'upi_qr':
+            safe_meta = {'mode': 'sandbox_qr', 'qr_ref': f"UPIQR-{uuid.uuid4().hex[:8].upper()}"}
         elif payment_method == 'upi_sandbox':
             safe_meta = {'mode': 'demo'}
         elif payment_method == 'upi_direct':
@@ -459,7 +463,7 @@ class OrderViewSet(viewsets.ModelViewSet):
             currency='INR',
         )
 
-        if payment_method in ('upi_qr', 'upi_sandbox', 'upi_direct'):
+        if (payment_method == 'upi_qr' and razorpay_order is not None) or payment_method in ('upi_sandbox', 'upi_direct'):
             response_data = OrderSerializer(order).data
             if payment_method == 'upi_qr':
                 response_data['razorpay'] = razorpay_order
