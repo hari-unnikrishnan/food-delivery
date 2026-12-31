@@ -7,6 +7,7 @@ on:
     paths:
       - 'frontend/**'
       - '.github/workflows/deploy-frontend.yml'
+      - '.github/workflows/jekyll-gh-pages.yml'
   workflow_dispatch:
 
 permissions:
