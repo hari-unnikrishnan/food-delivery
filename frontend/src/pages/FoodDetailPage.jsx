@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { PageTransition } from '../components/MotionPrimitives';
-import { FRONTEND_CATALOG_DEMO } from '../services/localCatalog';
 import { formatCurrency } from '../utils/currency';
 import { MAX_CART_ITEM_QUANTITY } from '../utils/cart';
 
@@ -157,13 +156,13 @@ export default function FoodDetailPage() {
                 </button>
               </div>
               <button
-                disabled={!item.is_available || FRONTEND_CATALOG_DEMO}
+                disabled={!item.is_available}
                 onClick={handleAddToCart}
-                aria-label={FRONTEND_CATALOG_DEMO ? 'Cart requires the backend' : 'Add to cart'}
+                aria-label={item.is_available ? 'Add to cart' : 'Unavailable'}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FF5A1F] hover:bg-[#E04810] disabled:bg-neutral-300 text-white font-bold text-sm shadow-lg shadow-[#FF5A1F]/25 transition cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                {FRONTEND_CATALOG_DEMO ? 'Backend required' : item.is_available ? 'Add to Cart' : 'Unavailable'}
+                {item.is_available ? 'Add to Cart' : 'Unavailable'}
               </button>
             </div>
           </div>

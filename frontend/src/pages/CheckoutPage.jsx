@@ -22,7 +22,6 @@ const loadRazorpayCheckout = () => new Promise((resolve, reject) => {
 });
 
 const PAYMENT_OPTIONS = [
-  { id: 'gpay', label: 'UPI ID (Sandbox)', sub: 'Not processed; use a payment option below', icon: Smartphone },
   { id: 'card', label: 'Card (RuPay / Visa / MC)', sub: 'Indian Debit & Credit Cards', icon: CreditCard },
   { id: 'cod', label: 'Cash on Delivery', sub: 'Cash or UPI at doorstep', icon: Banknote },
 ];
@@ -35,13 +34,13 @@ export default function CheckoutPage() {
   const [addresses, setAddresses] = useState([]);
   const [directUpiOrder, setDirectUpiOrder] = useState(null);
   const [paymentConfig, setPaymentConfig] = useState({
-    demo_mode: false,
+    demo_mode: true,
     razorpay_enabled: false,
     direct_upi_enabled: false,
     direct_upi_id: '',
   });
   const [selectedAddressId, setSelectedAddressId] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('gpay');
+  const [paymentMethod, setPaymentMethod] = useState('upi_sandbox');
   const [upiId, setUpiId] = useState('alex@okicici');
   const [cardNetwork, setCardNetwork] = useState('RuPay');
   const [cardName, setCardName] = useState('');
@@ -88,18 +87,20 @@ export default function CheckoutPage() {
       .catch(() => addToast('Could not load payment options. Please retry checkout.', 'error'));
   }, []);
 
-  const availablePaymentOptions = [
-    ...(paymentConfig.razorpay_enabled
-      ? [{ id: 'upi_qr', label: 'Secure UPI QR (Razorpay)', sub: 'Pay by UPI app or scan on desktop', icon: QrCode }]
-      : []),
-    ...(paymentConfig.direct_upi_enabled
-      ? [{ id: 'upi_direct', label: 'UPI QR (manual confirmation)', sub: 'Pay to the QR and wait for admin verification', icon: QrCode }]
-      : []),
-    ...(paymentConfig.demo_mode
-      ? [{ id: 'upi_sandbox', label: 'UPI Demo (no charge)', sub: 'Simulate payment and test order tracking', icon: Smartphone }]
-      : []),
-    ...PAYMENT_OPTIONS,
-  ];
+  const availablePaymentOptions = paymentConfig.demo_mode
+    ? [
+      { id: 'upi_sandbox', label: 'Demo payment (no charge)', sub: 'Simulate checkout; no payment details or money required', icon: Smartphone },
+      { id: 'cod', label: 'Cash on Delivery', sub: 'Pay at the door (demo order)', icon: Banknote },
+    ]
+    : [
+      ...(paymentConfig.razorpay_enabled
+        ? [{ id: 'upi_qr', label: 'Secure UPI QR (Razorpay)', sub: 'Pay by UPI app or scan on desktop', icon: QrCode }]
+        : []),
+      ...(paymentConfig.direct_upi_enabled
+        ? [{ id: 'upi_direct', label: 'UPI QR (manual confirmation)', sub: 'Pay to the QR and wait for admin verification', icon: QrCode }]
+        : []),
+      ...PAYMENT_OPTIONS,
+    ];
 
   const handleAddAddress = async (e) => {
     e.preventDefault();
@@ -519,7 +520,7 @@ export default function CheckoutPage() {
             {paymentMethod === 'upi_sandbox' && (
               <div className="p-5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
                 <p className="font-extrabold text-sm text-sky-900">Demo payment — no money will be charged</p>
-                <p className="text-xs text-sky-800">Continue to simulate successful payment, place the order, and open live order tracking.</p>
+                <p className="text-xs text-sky-800">Continue to simulate payment and open demo order tracking. No payment details are collected.</p>
                 <p className="text-xs font-semibold text-sky-900">Total: {formatCurrency(cart.summary.total_amount)}</p>
               </div>
             )}
@@ -557,7 +558,9 @@ export default function CheckoutPage() {
 
             <p className="text-xs text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              No card numbers or CVV are ever stored. Payments use sandbox gateway tokens.
+              {paymentConfig.demo_mode
+                ? 'Demo checkout only: no real payment is processed and no payment details are collected.'
+                : 'No card numbers or CVV are ever stored. Payments use sandbox gateway tokens.'}
             </p>
           </div>
 

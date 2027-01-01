@@ -26,14 +26,16 @@ Frontend runs at `http://localhost:5173`.
 The GitHub Pages frontend URL is [https://hari-unnikrishnan.github.io/food-delivery/](https://hari-unnikrishnan.github.io/food-delivery/).
 Its sign-in and registration forms use browser-only demo accounts stored on the current
 device. Its restaurant, category, and food pages use a sample catalog bundled with the
-frontend. Accounts and catalog data are for demonstration only; accounts are not shared
-across browsers or devices and can be lost when browser storage is cleared. Cart,
-checkout, reviews, orders, password reset, and other live features still require the
-Django API to be deployed separately. Do not use browser-only demo authentication for
-production.
+frontend. The browser demo also saves cart, wishlist, delivery addresses, orders, and
+simulated tracking locally. Checkout offers only a simulated no-charge payment or
+demo Cash on Delivery; it does not collect card/UPI details or process a real payment.
+Accounts and demo data are not shared across browsers or devices and can be lost when
+browser storage is cleared. Reviews, password reset, restaurant/delivery/admin
+features, and real payment processing still require the Django API. Do not use
+browser-only demo authentication or ordering for production.
 
-The cart lets you enter up to **1,000,000,000 units per product**. Checkout still
-checks available stock and the maximum order amount supported by the payment system.
+The cart quantity control supports up to **1,000,000,000 units per product**, while
+demo checkout enforces the sample catalog's available stock.
 
 ## Install on a phone
 
@@ -46,8 +48,8 @@ static site in the hosting section uses HTTPS), then open that address on your p
 
 `localhost` on a phone means the phone itself, not your computer. A computer's local
 network address over plain HTTP is not a secure installable site; use the deployed
-HTTPS site to install and test on a phone. The app shell can open from cache, but
-ordering, payments, and live tracking still require an internet connection to the API.
+HTTPS site to install and test on a phone. Browser-demo orders work locally on that
+device; live orders and tracking require the API.
 
 ## Seeded Test Accounts (Local Development Only)
 
@@ -62,7 +64,7 @@ Set the administrator password through `INITIAL_ADMIN_PASSWORD` in Render.
 | Delivery | `rider_sam` | `Rider@123` | Rider App (`/delivery-dashboard`) |
 | Admin ERP | `admin` | `Admin@123` | Admin ERP (`/admin-dashboard`) |
 
-## Razorpay UPI checkout
+## Backend Razorpay UPI checkout
 
 The **Secure UPI QR (Razorpay)** option creates an INR Razorpay order and opens
 Razorpay Checkout, which shows the available UPI app or scan-to-pay option. The API
@@ -71,7 +73,7 @@ Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `backend/.env` using Razorpay
 keys for local testing. Never put the secret in frontend environment variables or
 commit it. Configure live keys only in the backend deployment's secret environment
 variables after the merchant account is activated. Other payment methods remain
-sandbox/demo flows. Local development exposes **UPI Demo (no charge)** when
+sandbox/demo flows. Local backend development exposes **UPI Demo (no charge)** when
 `PAYMENT_DEMO_MODE=True`; selecting it simulates successful payment and opens order
 tracking without contacting Razorpay. Simulation is always blocked when Django
 `DEBUG` is disabled. The separately configured **Direct UPI QR** sends payment

@@ -26,7 +26,9 @@ export default function OrdersPage() {
     try {
       const { data } = await api.post(`/orders/${id}/cancel/`);
       addToast(
-        data.payment_status === 'refund_pending'
+        data.payment_method === 'upi_sandbox'
+          ? 'Demo order cancelled. No payment was charged.'
+          : data.payment_status === 'refund_pending'
           ? 'Order cancelled. Razorpay refund is being processed.'
           : data.payment_status === 'refunded'
           ? 'Order cancelled and payment refunded.'

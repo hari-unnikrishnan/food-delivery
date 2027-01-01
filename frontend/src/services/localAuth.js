@@ -87,6 +87,7 @@ export async function registerDemoCustomer(payload) {
     id: toHex(cryptoApi.getRandomValues(new Uint8Array(16))),
     username,
     email,
+    account_mode: 'browser-demo',
     first_name: firstName,
     last_name: lastNameParts.join(' '),
     role: 'customer',
@@ -127,4 +128,31 @@ export async function authenticateDemoCustomer(identifier, password) {
     throw new Error('No demo account found with those credentials. Check your username and password.');
   }
   return publicUser(account);
+}
+
+export function updateDemoCustomer(userId, changes) {
+  const accounts = readAccounts();
+  const index = accounts.findIndex((account) => String(account.id) === String(userId));
+  if (index < 0) throw new Error('This browser demo account could not be found.');
+
+  const account = accounts[index];
+  const updated = {
+    ...account,
+    ...changes,
+    customer_profile: {
+      ...account.customer_profile,
+      ...changes.customer_profile,
+    },
+  };
+  accounts[index] = updated;
+  saveAccounts(accounts);
+
+  const user = publicUser(updated);
+  [localStorage, sessionStorage].forEach((storage) => {
+    const raw = storage.getItem('zc_user');
+    if (raw && String(JSON.parse(raw).id) === String(userId)) {
+      storage.setItem('zc_user', JSON.stringify(user));
+    }
+  });
+  return user;
 }

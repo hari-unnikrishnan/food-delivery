@@ -48,7 +48,7 @@ export default function App() {
       {!isDashboard && <Navbar />}
       {!isDashboard && (
         <div className="bg-[#FFF4EE] px-4 py-2 text-center text-xs font-medium text-[#9B3511]">
-          Frontend demo: browse sample restaurants and products. Cart, wishlist, checkout, reviews, and orders need the backend.
+          Browser demo: browse, save a wishlist, add to cart, place demo orders, and track them here. Demo payment never charges you; data stays in this browser.
         </div>
       )}
       <main className="flex-1">

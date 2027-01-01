@@ -366,7 +366,7 @@ export default function HomePage() {
                   <Tag className="w-3.5 h-3.5" /> Limited Time Deals
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold mt-2">Save Big on Your Next Feast</h3>
-                <p className="text-neutral-400 text-sm mt-1">Browse sample codes; applying offers requires the backend.</p>
+                <p className="text-neutral-400 text-sm mt-1">Try sample codes in your browser demo cart.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {coupons.map((c) => (

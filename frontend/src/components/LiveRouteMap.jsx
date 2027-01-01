@@ -3,6 +3,14 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Bike, LocateFixed, Maximize2, Minimize2, Navigation, Pause, Play, ZoomIn, ZoomOut } from 'lucide-react';
 
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+}[character]));
+
 function haversineKm([lat1, lon1], [lat2, lon2]) {
   const toRad = (d) => (d * Math.PI) / 180;
   const R = 6371;
@@ -15,10 +23,11 @@ function haversineKm([lat1, lon1], [lat2, lon2]) {
 }
 
 function makePinIcon(color, label) {
+  const safeLabel = escapeHtml(label);
   return L.divIcon({
     className: 'zc-map-pin',
     html: `<div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);">
-      <div style="background:${color};color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:9999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);border:2px solid #fff;">${label}</div>
+      <div style="background:${color};color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:9999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);border:2px solid #fff;">${safeLabel}</div>
       <div style="width:10px;height:10px;background:${color};border:2px solid #fff;border-radius:9999px;margin-top:3px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>
     </div>`,
     iconSize: [0, 0],
@@ -27,7 +36,9 @@ function makePinIcon(color, label) {
 }
 
 function makeRiderIcon(driverName, driverVehicle) {
-  const tag = driverName ? `${driverName}${driverVehicle ? ` • ${driverVehicle}` : ''}` : 'Delivery Rider';
+  const tag = escapeHtml(driverName
+    ? `${driverName}${driverVehicle ? ` • ${driverVehicle}` : ''}`
+    : 'Delivery Rider');
   const bikeSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>`;
   return L.divIcon({
     className: 'zc-rider-pin',

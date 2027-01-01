@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { handleLocalCatalogRequest, isLocalCatalogRequest } from './localCatalog';
+import { handleLocalCommerceRequest, isLocalCommerceRequest } from './localCommerce';
 
 const API_BASE_URL = import.meta.env.DEV
   ? '/api'
@@ -28,6 +29,15 @@ api.interceptors.request.use((config) => {
       headers: { 'x-demo-mode': 'true' },
       config: requestConfig,
     });
+  }
+  if (isLocalCommerceRequest(config)) {
+    config.adapter = (requestConfig) => Promise.resolve().then(() => ({
+      data: handleLocalCommerceRequest(requestConfig),
+      status: 200,
+      statusText: 'OK',
+      headers: { 'x-demo-mode': 'true' },
+      config: requestConfig,
+    }));
   }
   const token = getToken('zc_access');
   if (token) {

@@ -76,7 +76,7 @@ export default function CartPage() {
       <PageTransition className="max-w-3xl mx-auto px-4 py-20 text-center">
         <ShoppingBag className="w-14 h-14 text-neutral-300 mx-auto mb-4" />
         <h1 className="text-2xl font-extrabold mb-2">Sign in to view your cart</h1>
-        <p className="text-sm text-neutral-500 mb-6">Your cart is synced securely with your ZestCraft account.</p>
+        <p className="text-sm text-neutral-500 mb-6">Sign in to save your demo cart in this browser.</p>
         <Link to="/login" className="px-6 py-3 rounded-full bg-[#FF5A1F] text-white font-bold text-sm">
           Sign In
         </Link>

@@ -5,7 +5,6 @@ import { Heart, Plus, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { FRONTEND_CATALOG_DEMO } from '../services/localCatalog';
 import { formatCurrency } from '../utils/currency';
 
 export default function FoodCard({ item }) {
@@ -34,10 +33,6 @@ export default function FoodCard({ item }) {
   };
 
   const handleAdd = async () => {
-    if (FRONTEND_CATALOG_DEMO) {
-      addToast('Cart and checkout require the backend; this demo supports browsing only.', 'info');
-      return;
-    }
     setAdding(true);
     const added = await addToCart(item.id, 1, false, { id: item.restaurant, name: item.restaurant_name });
     if (added) {
@@ -107,13 +102,13 @@ export default function FoodCard({ item }) {
           <motion.button
             whileTap={{ scale: 0.9 }}
             animate={adding ? { scale: [1, 1.12, 1] } : {}}
-            disabled={!item.is_available || FRONTEND_CATALOG_DEMO}
+            disabled={!item.is_available}
             onClick={handleAdd}
-            aria-label={FRONTEND_CATALOG_DEMO ? 'Cart requires the backend' : item.is_available ? `Add ${item.name} to cart` : `${item.name} is sold out`}
+            aria-label={item.is_available ? `Add ${item.name} to cart` : `${item.name} is sold out`}
             className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#FF5A1F] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-[#FF5A1F]/20 transition hover:bg-[#E04810] disabled:cursor-not-allowed disabled:bg-neutral-300"
           >
             <Plus className="w-3.5 h-3.5" />
-            {FRONTEND_CATALOG_DEMO ? 'Browse only' : !item.is_available ? 'Sold Out' : inCartQty > 0 ? `Add more (${inCartQty} in cart)` : 'Add to cart'}
+            {!item.is_available ? 'Sold Out' : inCartQty > 0 ? `Add more (${inCartQty} in cart)` : 'Add to cart'}
           </motion.button>
         </div>
       </div>

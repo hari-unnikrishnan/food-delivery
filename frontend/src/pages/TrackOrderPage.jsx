@@ -277,7 +277,13 @@ export default function TrackOrderPage() {
             ))}
           </div>
           <div className="pt-3 border-t border-neutral-100 flex justify-between font-extrabold text-base">
-            <span>{order.payment_status === 'completed' ? 'Total Paid' : 'Total'} ({order.payment_method})</span>
+            <span>
+              {order.payment_method === 'upi_sandbox'
+                ? 'Demo payment (not charged)'
+                : order.payment_status === 'completed'
+                  ? 'Total Paid'
+                  : 'Total'} ({order.payment_method})
+            </span>
             <span>{formatCurrency(order.total_amount)}</span>
           </div>
         </div>

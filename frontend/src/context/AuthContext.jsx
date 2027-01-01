@@ -23,6 +23,7 @@ export function AuthProvider({ children }) {
   const refreshMe = useCallback(async () => {
     const token = localStorage.getItem('zc_access') || sessionStorage.getItem('zc_access');
     if (!token) {
+      setUser(readStoredUser());
       setLoading(false);
       return;
     }
@@ -60,18 +61,12 @@ export function AuthProvider({ children }) {
   };
 
   const toggleWishlist = async (foodItemId) => {
-    if (!localStorage.getItem('zc_access') && !sessionStorage.getItem('zc_access')) {
-      throw new Error('Wishlist changes require the backend API.');
-    }
     const { data } = await api.post('/auth/wishlist/', { food_item_id: foodItemId });
     await refreshMe();
     return data;
   };
 
   const toggleRestaurantWishlist = async (restaurantId) => {
-    if (!localStorage.getItem('zc_access') && !sessionStorage.getItem('zc_access')) {
-      throw new Error('Wishlist changes require the backend API.');
-    }
     const { data } = await api.post('/auth/wishlist/restaurants/', { restaurant_id: restaurantId });
     await refreshMe();
     return data;
