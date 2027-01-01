@@ -66,14 +66,19 @@ export default function RegisterPage() {
         navigate('/login');
       }
     } catch (err) {
-      if (!err.response) {
+      const unavailableStatuses = [404, 502, 503, 504];
+      const apiUnavailable = !err.response
+        || unavailableStatuses.includes(err.response.status);
+      if (apiUnavailable) {
         addToast('Could not reach the API. Check that the backend is deployed and accessible from this site.', 'error');
       } else {
         const data = err.response.data || {};
         const apiErrors = {};
-        Object.entries(data).forEach(([key, value]) => {
-          apiErrors[key] = Array.isArray(value) ? value[0] : String(value);
-        });
+        if (typeof data === 'object') {
+          Object.entries(data).forEach(([key, value]) => {
+            apiErrors[key] = Array.isArray(value) ? value[0] : String(value);
+          });
+        }
         setErrors(apiErrors);
         const message = (typeof data.detail === 'string' && data.detail)
           || Object.values(apiErrors)[0]

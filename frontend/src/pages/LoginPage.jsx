@@ -31,7 +31,12 @@ export default function LoginPage() {
       else if (user.role === 'delivery') navigate('/delivery/dashboard');
       else navigate('/');
     } catch (err) {
-      addToast(err.response?.data?.detail || 'Invalid username or password.', 'error');
+      const apiUnavailable = !err.response || [404, 502, 503, 504].includes(err.response.status);
+      const message = err.response?.data?.detail
+        || (apiUnavailable
+          ? 'Could not reach the API. Check that the backend is deployed and accessible from this site.'
+          : 'Invalid username or password.');
+      addToast(message, 'error');
     } finally {
       setLoading(false);
     }

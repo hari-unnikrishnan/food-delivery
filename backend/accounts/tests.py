@@ -47,6 +47,11 @@ class AuthenticationSecurityTests(APITestCase):
         self.assertEqual(user.role, 'customer')
         self.assertFalse(user.is_superuser)
 
+    def test_3b_register_get_returns_endpoint_info(self):
+        res = self.client.get('/api/auth/register/')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertIn('detail', res.data)
+
     def test_4_duplicate_username(self):
         self.client.post('/api/auth/register/', {
             'username': 'dup_user',

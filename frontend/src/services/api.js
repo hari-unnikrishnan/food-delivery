@@ -2,11 +2,7 @@ import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.DEV
   ? '/api'
-  : import.meta.env.VITE_API_BASE_URL;
-
-if (!API_BASE_URL) {
-  throw new Error('VITE_API_BASE_URL must be set to the deployed API URL ending in /api.');
-}
+  : (import.meta.env.VITE_API_BASE_URL || 'https://zestcraft-api.onrender.com/api');
 
 const getToken = (key) => localStorage.getItem(key) || sessionStorage.getItem(key);
 
@@ -34,7 +30,7 @@ api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const original = error.config;
-    if (error.response?.status === 401 && !original._retry) {
+    if (error.response?.status === 401 && original && !original._retry) {
       original._retry = true;
       const refresh = getToken('zc_refresh');
       if (refresh) {

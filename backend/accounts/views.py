@@ -41,6 +41,16 @@ class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
 
+    def get(self, request, *args, **kwargs):
+        return Response(
+            {
+                'detail': 'Send a POST request with username, email, and password to register a customer account.',
+                'required_fields': ['username', 'email', 'password'],
+                'optional_fields': ['full_name', 'first_name', 'last_name', 'phone', 'confirm_password'],
+            },
+            status=status.HTTP_200_OK,
+        )
+
 
 class AuthLoginThrottle(AnonRateThrottle):
     scope = 'auth_login'
