@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Sparkles, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import GoogleSignInButton from '../components/GoogleSignInButton';
 import { PageTransition } from '../components/MotionPrimitives';
 
 export default function LoginPage() {
@@ -31,12 +30,7 @@ export default function LoginPage() {
       else if (user.role === 'delivery') navigate('/delivery/dashboard');
       else navigate('/');
     } catch (err) {
-      const apiUnavailable = !err.response || [404, 502, 503, 504].includes(err.response.status);
-      const message = err.response?.data?.detail
-        || (apiUnavailable
-          ? 'Could not reach the API. Check that the backend is deployed and accessible from this site.'
-          : 'Invalid username or password.');
-      addToast(message, 'error');
+      addToast(err.message || 'Unable to sign in to this browser demo.', 'error');
     } finally {
       setLoading(false);
     }
@@ -50,7 +44,7 @@ export default function LoginPage() {
             <Sparkles className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-extrabold text-[#141414]">Sign in to ZestCraft</h1>
-          <p className="text-sm text-neutral-500 mt-1">Secure JWT authentication for customers & partners.</p>
+          <p className="text-sm text-neutral-500 mt-1">Sign in to a demo account saved in this browser.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -109,18 +103,8 @@ export default function LoginPage() {
             />
             Remember me
           </label>
-          <Link to="/forgot-password" className="text-[#FF5A1F] font-semibold hover:underline">
-            Forgot password?
-          </Link>
+          <span className="text-neutral-400">Password reset needs the backend</span>
         </div>
-
-        <div className="flex items-center gap-3">
-          <div className="h-px bg-neutral-200 flex-1" />
-          <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">OR</span>
-          <div className="h-px bg-neutral-200 flex-1" />
-        </div>
-
-        <GoogleSignInButton label="Continue with Google" />
 
         <p className="text-center text-xs text-neutral-500">
           Don&apos;t have an account? <Link to="/register" className="text-[#FF5A1F] font-bold hover:underline">Create Customer Account</Link>

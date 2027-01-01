@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import GoogleSignInButton from '../components/GoogleSignInButton';
 import { PageTransition } from '../components/MotionPrimitives';
 
 function getPasswordStrength(pw) {
@@ -59,32 +58,15 @@ export default function RegisterPage() {
       await register(form);
       try {
         const user = await login(form.username.trim(), form.password);
-        addToast(`Account created. Welcome, ${user.first_name || user.username}!`);
+        addToast(`Demo account created in this browser. Welcome, ${user.first_name || user.username}!`);
         navigate('/');
       } catch {
-        addToast('Account created, but automatic sign-in failed. Please sign in with your new account.', 'info');
+        addToast('Demo account created. Please sign in with it in this browser.', 'info');
         navigate('/login');
       }
     } catch (err) {
-      const unavailableStatuses = [404, 502, 503, 504];
-      const apiUnavailable = !err.response
-        || unavailableStatuses.includes(err.response.status);
-      if (apiUnavailable) {
-        addToast('Could not reach the API. Check that the backend is deployed and accessible from this site.', 'error');
-      } else {
-        const data = err.response.data || {};
-        const apiErrors = {};
-        if (typeof data === 'object') {
-          Object.entries(data).forEach(([key, value]) => {
-            apiErrors[key] = Array.isArray(value) ? value[0] : String(value);
-          });
-        }
-        setErrors(apiErrors);
-        const message = (typeof data.detail === 'string' && data.detail)
-          || Object.values(apiErrors)[0]
-          || `Registration failed (HTTP ${err.response.status}).`;
-        addToast(message, 'error');
-      }
+      if (err.field) setErrors({ [err.field]: err.message });
+      addToast(err.message || 'Could not create a demo account in this browser.', 'error');
     } finally {
       setLoading(false);
     }
@@ -98,7 +80,7 @@ export default function RegisterPage() {
             <ShieldCheck className="w-3.5 h-3.5" /> Customer Registration
           </div>
           <h1 className="text-2xl font-extrabold text-[#141414]">Create Your Account</h1>
-          <p className="text-sm text-neutral-500 mt-1">Sign up to order from artisanal kitchens and track deliveries.</p>
+          <p className="text-sm text-neutral-500 mt-1">This demo account is saved only in this browser.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -202,14 +184,6 @@ export default function RegisterPage() {
             {loading ? 'Creating account...' : 'Create Customer Account'}
           </button>
         </form>
-
-        <div className="flex items-center gap-3">
-          <div className="h-px bg-neutral-200 flex-1" />
-          <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">OR</span>
-          <div className="h-px bg-neutral-200 flex-1" />
-        </div>
-
-        <GoogleSignInButton label="Sign up with Google" />
 
         <p className="text-center text-xs text-neutral-500">
           Already have an account? <Link to="/login" className="text-[#FF5A1F] font-bold hover:underline">Sign In</Link>

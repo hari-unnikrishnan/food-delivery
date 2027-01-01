@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import api from '../services/api';
+import { authenticateDemoCustomer, registerDemoCustomer } from '../services/localAuth';
 
 const AuthContext = createContext(null);
 
@@ -43,55 +44,41 @@ export function AuthProvider({ children }) {
   }, [refreshMe]);
 
   const login = async (username, password, rememberMe = true) => {
-    const { data } = await api.post('/auth/login/', { username, password });
+    const account = await authenticateDemoCustomer(username, password);
     clearAllAuth();
     const storage = rememberMe ? localStorage : sessionStorage;
-    storage.setItem('zc_access', data.access);
-    storage.setItem('zc_refresh', data.refresh);
-    storage.setItem('zc_user', JSON.stringify(data.user));
-    setUser(data.user);
-    return data.user;
+    storage.setItem('zc_user', JSON.stringify(account));
+    setUser(account);
+    return account;
   };
 
-  const loginWithGoogle = async (credential) => {
-    const { data } = await api.post('/auth/google/', { credential });
-    clearAllAuth();
-    localStorage.setItem('zc_access', data.access);
-    localStorage.setItem('zc_refresh', data.refresh);
-    localStorage.setItem('zc_user', JSON.stringify(data.user));
-    setUser(data.user);
-    return data.user;
-  };
+  const register = registerDemoCustomer;
 
-  const register = async (payload) => {
-    const { data } = await api.post('/auth/register/', payload);
-    return data;
-  };
-
-  const logout = async () => {
-    try {
-      await api.post('/auth/logout/');
-    } catch {
-      // ignore if token already expired
-    }
+  const logout = () => {
     clearAllAuth();
     setUser(null);
   };
 
   const toggleWishlist = async (foodItemId) => {
+    if (!localStorage.getItem('zc_access') && !sessionStorage.getItem('zc_access')) {
+      throw new Error('Wishlist changes require the backend API.');
+    }
     const { data } = await api.post('/auth/wishlist/', { food_item_id: foodItemId });
     await refreshMe();
     return data;
   };
 
   const toggleRestaurantWishlist = async (restaurantId) => {
+    if (!localStorage.getItem('zc_access') && !sessionStorage.getItem('zc_access')) {
+      throw new Error('Wishlist changes require the backend API.');
+    }
     const { data } = await api.post('/auth/wishlist/restaurants/', { restaurant_id: restaurantId });
     await refreshMe();
     return data;
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, register, logout, refreshMe, toggleWishlist, toggleRestaurantWishlist }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshMe, toggleWishlist, toggleRestaurantWishlist }}>
       {children}
     </AuthContext.Provider>
   );
