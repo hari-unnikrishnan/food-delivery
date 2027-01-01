@@ -6,6 +6,7 @@ import FoodCard from '../components/FoodCard';
 import { PageTransition } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { FRONTEND_CATALOG_DEMO } from '../services/localCatalog';
 import { formatCurrency } from '../utils/currency';
 
 export default function RestaurantDetailPage() {
@@ -129,7 +130,12 @@ export default function RestaurantDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 border-t border-neutral-100">
           <div className="lg:col-span-5">
             <h3 className="text-xl font-extrabold mb-3">Leave a Review</h3>
-            <form onSubmit={submitReview} className="bg-[#FFF9F5] p-6 rounded-3xl border border-neutral-100 space-y-4">
+            {FRONTEND_CATALOG_DEMO ? (
+              <p className="bg-[#FFF9F5] p-6 rounded-3xl border border-neutral-100 text-sm text-neutral-600">
+                Reviews are sample data in this frontend demo. Posting reviews requires the backend.
+              </p>
+            ) : (
+              <form onSubmit={submitReview} className="bg-[#FFF9F5] p-6 rounded-3xl border border-neutral-100 space-y-4">
               <div>
                 <label className="text-xs font-semibold text-neutral-600">Rating</label>
                 <select
@@ -154,7 +160,8 @@ export default function RestaurantDetailPage() {
               <button className="w-full py-3 rounded-xl bg-[#141414] hover:bg-[#FF5A1F] text-white font-bold text-sm transition cursor-pointer">
                 Post Review
               </button>
-            </form>
+              </form>
+            )}
           </div>
 
           <div className="lg:col-span-7 space-y-4">

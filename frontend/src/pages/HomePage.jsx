@@ -119,7 +119,7 @@ export default function HomePage() {
               Crafted Dishes, <span className="text-[#FF5A1F]">Delivered Hot</span> to Your Table.
             </h1>
             <p className="text-base sm:text-lg text-neutral-600 max-w-xl leading-relaxed">
-              Discover chef-driven local kitchens, wood-fired classics, and real-time order tracking — powered by an enterprise kitchen & dispatch platform.
+              Browse sample menus from chef-driven local kitchens. Checkout and live order tracking require the backend.
             </p>
 
             <form onSubmit={submitHeroSearch} className="flex flex-col sm:flex-row gap-3 max-w-lg">
@@ -237,8 +237,8 @@ export default function HomePage() {
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-extrabold text-sm text-[#141414]">1. Add Dishes to Cart</p>
-              <p className="text-xs text-neutral-500 mt-0.5">Tap + Add on any dish card below</p>
+              <p className="font-extrabold text-sm text-[#141414]">1. Browse Sample Menus</p>
+              <p className="text-xs text-neutral-500 mt-0.5">Explore local demo dishes and restaurants</p>
             </div>
           </div>
           <div className="p-5 rounded-3xl bg-[#FFF9F5] border border-neutral-100 flex items-center gap-4">
@@ -246,8 +246,8 @@ export default function HomePage() {
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-extrabold text-sm text-[#141414]">2. Pay Your Way</p>
-              <p className="text-xs text-neutral-500 mt-0.5">GPay / UPI, QR, RuPay/Visa, or COD</p>
+              <p className="font-extrabold text-sm text-[#141414]">2. Create a Demo Account</p>
+              <p className="text-xs text-neutral-500 mt-0.5">Sign-in is saved in this browser</p>
             </div>
           </div>
           <div className="p-5 rounded-3xl bg-[#FFF9F5] border border-neutral-100 flex items-center gap-4">
@@ -255,8 +255,8 @@ export default function HomePage() {
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-extrabold text-sm text-[#141414]">3. Live Map Tracking</p>
-              <p className="text-xs text-neutral-500 mt-0.5">Watch your bike rider in real time</p>
+              <p className="font-extrabold text-sm text-[#141414]">3. Backend Features</p>
+              <p className="text-xs text-neutral-500 mt-0.5">Cart, payment, and tracking need the API</p>
             </div>
           </div>
         </div>
@@ -264,8 +264,8 @@ export default function HomePage() {
         {!user && (
           <div className="p-6 rounded-3xl bg-[#141414] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="font-extrabold text-lg">Sign in to start ordering &amp; tracking</p>
-              <p className="text-xs text-neutral-400 mt-0.5">Use your account or Google Sign-In to save your cart, apply coupons, and place orders.</p>
+              <p className="font-extrabold text-lg">Sign in to try the frontend demo</p>
+              <p className="text-xs text-neutral-400 mt-0.5">Create a browser-only customer account. Ordering and tracking need the backend.</p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <Link to="/login" className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5A1F] hover:bg-[#E04810] text-white text-xs font-bold transition">
@@ -366,7 +366,7 @@ export default function HomePage() {
                   <Tag className="w-3.5 h-3.5" /> Limited Time Deals
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold mt-2">Save Big on Your Next Feast</h3>
-                <p className="text-neutral-400 text-sm mt-1">Apply these verified promo codes directly in your cart.</p>
+                <p className="text-neutral-400 text-sm mt-1">Browse sample codes; applying offers requires the backend.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {coupons.map((c) => (

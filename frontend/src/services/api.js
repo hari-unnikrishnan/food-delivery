@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { handleLocalCatalogRequest, isLocalCatalogRequest } from './localCatalog';
 
 const API_BASE_URL = import.meta.env.DEV
   ? '/api'
@@ -19,6 +20,15 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  if (isLocalCatalogRequest(config)) {
+    config.adapter = (requestConfig) => Promise.resolve({
+      data: handleLocalCatalogRequest(requestConfig),
+      status: 200,
+      statusText: 'OK',
+      headers: { 'x-demo-mode': 'true' },
+      config: requestConfig,
+    });
+  }
   const token = getToken('zc_access');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

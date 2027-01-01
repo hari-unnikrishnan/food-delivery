@@ -25,10 +25,12 @@ Frontend runs at `http://localhost:5173`.
 
 The GitHub Pages frontend URL is [https://hari-unnikrishnan.github.io/food-delivery/](https://hari-unnikrishnan.github.io/food-delivery/).
 Its sign-in and registration forms use browser-only demo accounts stored on the current
-device. These accounts are not secure, are not shared across browsers or devices, and
-can be lost when browser storage is cleared. Menus, orders, password reset, and other
-live features still require the Django API to be deployed separately. Do not use the
-browser-only demo account flow for production authentication.
+device. Its restaurant, category, and food pages use a sample catalog bundled with the
+frontend. Accounts and catalog data are for demonstration only; accounts are not shared
+across browsers or devices and can be lost when browser storage is cleared. Cart,
+checkout, reviews, orders, password reset, and other live features still require the
+Django API to be deployed separately. Do not use browser-only demo authentication for
+production.
 
 The cart lets you enter up to **1,000,000,000 units per product**. Checkout still
 checks available stock and the maximum order amount supported by the payment system.

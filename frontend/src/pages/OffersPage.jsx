@@ -22,7 +22,7 @@ export default function OffersPage() {
     <PageTransition className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-[#141414]">Offers & Promo Codes</h1>
-        <p className="text-sm text-neutral-500 mt-1">Active verified coupons from ZestCraft.</p>
+        <p className="text-sm text-neutral-500 mt-1">Sample promo codes for browsing; applying offers requires the backend.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
